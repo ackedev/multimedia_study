@@ -84,11 +84,11 @@ Rellenar con los KB que muestra el botón "Ejecutar laboratorio" de Procesar (mi
 
 | Ancho | JPEG 0.8 | JPEG 0.4 | WebP 0.6 |
 | --- | --- | --- | --- |
-| 1600 px | 618 KB | 242 KB | 202 KB |
-| 800 px | 177 KB | 69 KB | 60 KB |
-| 400 px | 49 KB | 19 KB | 17 KB |
+| 1600 px | 573 KB | 177 KB | 83 KB |
+| 800 px | 146 KB | 56 KB | 32 KB |
+| 400 px | 43 KB | 18 KB | 11 KB |
 
-Original: ⬜ px · ⬜ KB.
+Original (foto de cámara del iPhone): 3024×4032 px · 2435 KB.
 
 **Conclusión:** ⬜ (qué combinación compensa más y por qué).
 
