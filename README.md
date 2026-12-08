@@ -30,9 +30,9 @@ Pulsa `i` para el simulador de iOS o escanea el QR con Expo Go en un iPhone.
 | Fase | Pestaña | Qué hace | CA |
 | --- | --- | --- | --- |
 | F1 | Imágenes | Galería (hasta 3) y cámara con permisos, ficha (px, tipo, MP, KB), copia permanente fuera de la caché | b, e |
-| F2 | Procesar | Editor con vista previa instantánea (rotar, espejo, recorte 1:1 / 4:5 / 16:9) y exportación en un solo paso a JPEG/WebP/PNG con tamaño en KB; laboratorio de formatos | c, d, e |
+| F2 | Procesar | Redimensionar (1600/800/400 px), recortar cuadrado centrado, rotar 90° y espejo encadenados, con JPEG/WebP/PNG y tamaño en KB; laboratorio de formatos | c, d, e |
 | F3 | Audio | Grabar notas de voz (persisten al cerrar la app), Reproducir/Pausa, velocidad 1×/1,5×/2×, borrar con confirmación | b, e, g |
-| F4 | Vídeo | Local, remoto (MP4) y HLS con controles propios, eventos y error con Reintentar | e, g |
+| F4 | Vídeo | Local, remoto (MP4) y HLS con controles propios y error con Reintentar | e, g |
 | F5 | Animación | (1) fade + escala de la imagen procesada, (2) punto que late al grabar. Ambas con inicio, final y limpieza | f |
 | F6 | Calidad | Este README, tabla de pruebas, limitaciones | a, h |
 

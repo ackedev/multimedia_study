@@ -30,7 +30,7 @@ Press `i` for the iOS simulator, or scan the QR code with Expo Go on an iPhone.
 | Phase | Tab | What it does | Criteria |
 | --- | --- | --- | --- |
 | F1 | Images | Gallery (up to 3) and camera with permissions, info card (px, type, MP, KB), permanent copy outside the cache | b, e |
-| F2 | Process | Editor with instant preview (rotate, flip, 1:1 / 4:5 / 16:9 crop) and one-step export to JPEG/WebP/PNG with size in KB; format lab | c, d, e |
+| F2 | Process | Chained resize (1600/800/400 px), centred square crop, rotate 90° and flip, with JPEG/WebP/PNG and size in KB; format lab | c, d, e |
 | F3 | Audio | Record voice notes, list with Play/Pause, 1×/1.5×/2× speed, delete | b, e, g |
 | F4 | Video | Local, remote (MP4) and HLS with custom controls, events and an error state with Retry | e, g |
 | F5 | Animation | (1) fade + scale of the processed image, (2) pulsing dot while recording. Both have start, end and cleanup | f |
