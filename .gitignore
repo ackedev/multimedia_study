@@ -41,4 +41,3 @@ yarn-error.*
 /android
 
 # Vídeo local de la demo (no se sube al repo; ver README)
-assets/video.mp4

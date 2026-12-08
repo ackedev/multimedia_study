@@ -6,8 +6,6 @@ App móvil (React Native + Expo SDK 58, JavaScript) del Sprint 3 de la UT3 (Mód
 
 ## Cómo ejecutarla
 
-**Antes de nada**: el vídeo local no está en el repositorio. Añade tu propio MP4 (H.264 + AAC, mejor ligero) como `assets/video.mp4`; si falta, la app no compila. Es la opción "Local" de la pestaña Vídeo.
-
 ```bash
 npm install
 npx expo start
@@ -110,7 +108,7 @@ Original (foto de cámara del iPhone): 3024×4032 px · 2435 KB.
 
 ## Fuentes y licencias
 
-- Vídeo local `assets/video.mp4`: no se incluye en el repositorio; cada persona pone el suyo.
+- Vídeo local `assets/video.mp4`: clip de 20 s con mi logo, generado por mí (1280×720, H.264, sin audio). Se puede sustituir por cualquier MP4 con ese nombre.
 - Vídeo remoto: *Big Buck Bunny* (© Blender Foundation, CC BY 3.0), muestra de test-videos.co.uk.
 - HLS: stream de ejemplo "bip-bop" de Apple (`devstreaming-cdn.apple.com`).
 - Iconos: Ionicons (`@expo/vector-icons`, MIT).
