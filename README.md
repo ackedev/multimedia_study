@@ -84,9 +84,9 @@ Rellenar con los KB que muestra el botón "Ejecutar laboratorio" de Procesar (mi
 
 | Ancho | JPEG 0.8 | JPEG 0.4 | WebP 0.6 |
 | --- | --- | --- | --- |
-| 1600 px | ⬜ KB | ⬜ KB | ⬜ KB |
-| 800 px | ⬜ KB | ⬜ KB | ⬜ KB |
-| 400 px | ⬜ KB | ⬜ KB | ⬜ KB |
+| 1600 px | 618 KB | 242 KB | 202 KB |
+| 800 px | 177 KB | 69 KB | 60 KB |
+| 400 px | 49 KB | 19 KB | 17 KB |
 
 Original: ⬜ px · ⬜ KB.
 
