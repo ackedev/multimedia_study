@@ -95,7 +95,7 @@ export default function ImagenesScreen() {
       const resultado = await ImagePicker.launchCameraAsync({ quality: 0.8 });
       mostrarResultado(resultado);
     } catch (error) {
-      // El simulador de iOS no tiene cámara: llega aquí.
+      // Si la cámara no está disponible, el error llega aquí en vez de cerrar la app.
       setImagenes([]);
       setMensaje(`No se pudo abrir la cámara (¿simulador sin cámara?): ${error.message}`);
     }

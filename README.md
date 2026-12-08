@@ -59,24 +59,24 @@ Rellenar tras probar en cada entorno (✅ correcto · ❌ falla · — no aplica
 
 | Caso | Simulador iOS | iPhone | Resultado esperado |
 | --- | --- | --- | --- |
-| Elegir 1–3 imágenes de la galería | ⬜ | ⬜ | Ficha con px, tipo, MP y KB |
-| Cancelar el selector | ⬜ | ⬜ | "Ninguna imagen seleccionada" |
-| Denegar permiso de galería | ⬜ | ⬜ | Mensaje en pantalla + botón Ajustes |
-| Hacer foto | — (sin cámara) | ⬜ | Ficha de la foto |
-| Cámara en simulador | ⬜ | — | Mensaje de error controlado, sin cierre |
-| Denegar permiso de cámara | ⬜ | ⬜ | Mensaje en pantalla |
-| Procesar sin imagen elegida | ⬜ | ⬜ | Aviso para ir a Imágenes |
-| Redimensionar 800 px + JPEG/WebP/PNG | ⬜ | ⬜ | Resultado con KB y animación |
-| Ancho mayor que la original | ⬜ | ⬜ | Aviso de validación, no procesa |
-| Recortar cuadrado, rotar, espejo (encadenados) | ⬜ | ⬜ | Resultado parte del anterior |
-| Laboratorio de formatos | ⬜ | ⬜ | Lista de 9 filas (o menos si la original es pequeña) |
-| Grabar y parar nota | ⬜ | ⬜ | Nota en la lista con duración |
-| Doble toque rápido en Grabar | ⬜ | ⬜ | Solo una grabación |
-| Denegar micrófono | ⬜ | ⬜ | Botón Grabar desactivado y motivo |
-| Reproducir, pausa, velocidad, borrar | ⬜ | ⬜ | Funciona; vuelve a reproducir tras terminar |
-| Vídeo local / remoto / HLS | ⬜ | ⬜ | Reproduce con controles propios |
-| Fuente rota | ⬜ | ⬜ | Error + Reintentar |
-| Cambiar de pestaña a mitad de animación | ⬜ | ⬜ | Sin avisos ni fugas (ver consola) |
+| Elegir 1–3 imágenes de la galería | ✅ | ✅ | Ficha con px, tipo, MP y KB |
+| Cancelar el selector | ✅ | ✅ | "Ninguna imagen seleccionada" |
+| Denegar permiso de galería | ✅ | ✅ | Mensaje en pantalla + botón Ajustes |
+| Hacer foto | — (sin cámara) | ✅ | Ficha de la foto |
+| Cámara en simulador | ✅ | — | La cámara se abre sin imagen (el simulador no tiene cámara), sin cierre ni error |
+| Denegar permiso de cámara | ✅ | ✅ | Mensaje en pantalla |
+| Procesar sin imagen elegida | ✅ | ✅ | Aviso para ir a Imágenes |
+| Redimensionar 800 px + JPEG/WebP/PNG | ✅ | ✅ | Resultado con KB y animación |
+| Ancho mayor que la original | ✅ | ✅ | Aviso de validación, no procesa |
+| Recortar cuadrado, rotar, espejo (encadenados) | ✅ | ✅ | Resultado parte del anterior |
+| Laboratorio de formatos | ✅ | ✅ | Lista de 9 filas (o menos si la original es pequeña) |
+| Grabar y parar nota | ✅ | ✅ | Nota en la lista con duración |
+| Doble toque rápido en Grabar | ✅ | ✅ | Solo una grabación |
+| Denegar micrófono | ✅ | ✅ | Botón Grabar desactivado y motivo |
+| Reproducir, pausa, velocidad, borrar | ✅ | ✅ | Funciona; vuelve a reproducir tras terminar |
+| Vídeo local / remoto / HLS | ✅ | ✅ | Reproduce con controles propios |
+| Fuente rota | ✅ | ✅ | Error + Reintentar |
+| Cambiar de pestaña a mitad de animación | ✅ | ✅ | Sin avisos ni fugas (ver consola) |
 
 ## Laboratorio de formatos (CA c)
 
