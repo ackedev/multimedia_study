@@ -32,7 +32,6 @@ export default function VideoScreen() {
   const [tiempo, setTiempo] = useState(0);
   const [finales, setFinales] = useState(0);
   const [errorCarga, setErrorCarga] = useState('');
-  const [eventos, setEventos] = useState([]);
 
   const player = useVideoPlayer(null, (p) => {
     p.timeUpdateEventInterval = 0.5;
@@ -40,21 +39,9 @@ export default function VideoScreen() {
   const { isPlaying } = useEvent(player, 'playingChange', { isPlaying: player.playing });
   const { status, error } = useEvent(player, 'statusChange', { status: player.status });
 
-  function registrar(texto) {
-    console.log('[vídeo]', texto);
-    setEventos((previos) => [texto, ...previos].slice(0, 4));
-  }
-
   useEventListener(player, 'timeUpdate', (e) => setTiempo(e.currentTime));
-  useEventListener(player, 'sourceLoad', (e) => {
-    setDuracion(e.duration);
-    registrar(`sourceLoad (${formatoTiempo(e.duration)})`);
-  });
-  useEventListener(player, 'statusChange', (e) => registrar(`statusChange → ${e.status}`));
-  useEventListener(player, 'playToEnd', () => {
-    setFinales((n) => n + 1);
-    registrar('playToEnd');
-  });
+  useEventListener(player, 'sourceLoad', (e) => setDuracion(e.duration));
+  useEventListener(player, 'playToEnd', () => setFinales((n) => n + 1));
 
   // iOS: el vídeo debe sonar aunque el interruptor de silencio esté activado y sin modo "grabación".
   useEffect(() => {
@@ -123,14 +110,6 @@ export default function VideoScreen() {
           <Boton texto={isPlaying ? 'Pausa' : 'Reproducir'} onPress={alternar} disabled={hayError || status === 'loading'} />
           <Boton secundario texto="+10 s" onPress={() => player.seekBy(10)} disabled={hayError} />
         </View>
-      </View>
-
-      <View style={comun.tarjeta}>
-        <Text style={comun.subtitulo}>Últimos eventos</Text>
-        {eventos.length === 0 ? <Text style={comun.apagado}>—</Text> : null}
-        {eventos.map((e, i) => (
-          <Text key={`${i}-${e}`} style={comun.apagado}>{e}</Text>
-        ))}
       </View>
     </ScrollView>
   );
