@@ -78,7 +78,7 @@ Rellenar tras probar en cada entorno (✅ correcto · ❌ falla · — no aplica
 
 ## Laboratorio de formatos (CA c)
 
-Rellenar con los KB que muestra el botón "Ejecutar laboratorio" de Procesar (misma imagen de origen).
+Tamaños en KB obtenidos con el botón "Ejecutar laboratorio" de Procesar, partiendo siempre de la misma imagen.
 
 | Ancho | JPEG 0.8 | JPEG 0.4 | WebP 0.6 |
 | --- | --- | --- | --- |
@@ -88,7 +88,10 @@ Rellenar con los KB que muestra el botón "Ejecutar laboratorio" de Procesar (mi
 
 Original (foto de cámara del iPhone): 3024×4032 px · 2435 KB.
 
-**Conclusión:** ⬜ (qué combinación compensa más y por qué).
+**Conclusión:**
+
+1. **La resolución es el factor que más reduce el tamaño.** Pasar de 1600 a 400 px baja el peso unas 13 veces (573 → 43 KB en JPEG 0.8), mientras que bajar la calidad de 0.8 a 0.4 solo lo reduce unas 3 veces (573 → 177 KB a 1600 px).
+2. **WebP 0.6 es la combinación más pequeña en todas las filas** (por ejemplo, 83 KB frente a 177 KB de JPEG 0.4 a 1600 px), aunque su calidad nominal es mayor. Para subir o enviar fotos elegiría WebP 0.6 a 800 px (32 KB), que ahorra el 99 % respecto al original de 2435 KB. Si hace falta máxima compatibilidad con otras apps o editores, JPEG 0.8 es la opción segura.
 
 ## Notas técnicas sobre iOS
 
