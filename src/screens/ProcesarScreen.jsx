@@ -47,8 +47,8 @@ export default function ProcesarScreen() {
       </View>
     );
   }
-
-  // Cada paso parte de la imagen anterior, así que los cambios se encadenan.
+  
+  // Cada passa es fa sobre la "imatge anterior" -> Canvis s'han d'encadenar
   async function aplicar(paso) {
     if (procesando) return;
     setProcesando(true);

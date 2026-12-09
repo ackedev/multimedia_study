@@ -10,7 +10,7 @@ import Opciones from '../components/Opciones';
 import { formatoTiempo } from '../utils/archivos';
 import { colores, comun } from '../theme';
 
-// MP4 (H.264 + AAC) es el formato que funciona en iOS y Android. WebM no está garantizado en iOS.
+// MP4 (H.264 + AAC) es el formato que funciona en iOS y Android.
 const FUENTES = {
   local: { etiqueta: 'Local', fuente: require('../../assets/video.mp4') },
   remoto: {
@@ -43,7 +43,7 @@ export default function VideoScreen() {
   useEventListener(player, 'sourceLoad', (e) => setDuracion(e.duration));
   useEventListener(player, 'playToEnd', () => setFinales((n) => n + 1));
 
-  // iOS: el vídeo debe sonar aunque el interruptor de silencio esté activado y sin modo "grabación".
+  // iOS: el vídeo ha de sonar aunque el interruptor de silencio esté activado y sin modo "grabación".
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false }).catch(() => {});
     AsyncStorage.getItem(CLAVE_GUARDADA)

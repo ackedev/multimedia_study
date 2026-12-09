@@ -34,7 +34,7 @@ export default function ImagenesScreen() {
   );
 
   function mostrarResultado(resultado) {
-    // `canceled` NO es un error: el usuario cerró el selector.
+    // `canceled` -> Usuari cancela el selector, no error
     if (resultado.canceled || !resultado.assets?.[0]) {
       setImagenes([]);
       setMensaje('Ninguna imagen seleccionada');
@@ -84,7 +84,6 @@ export default function ImagenesScreen() {
   }
 
   async function hacerFoto() {
-    // Cámara: requestCameraPermissionsAsync (NO el permiso de micrófono ni el de galería).
     const ok = await comprobarPermiso(
       ImagePicker.requestCameraPermissionsAsync,
       setPermisoCamara,
@@ -95,7 +94,7 @@ export default function ImagenesScreen() {
       const resultado = await ImagePicker.launchCameraAsync({ quality: 0.8 });
       mostrarResultado(resultado);
     } catch (error) {
-      // Si la cámara no está disponible, el error llega aquí en vez de cerrar la app.
+      // Camera no disponible -> Arribam aqui so doesn't crash
       setImagenes([]);
       setMensaje(`No se pudo abrir la cámara (¿simulador sin cámara?): ${error.message}`);
     }

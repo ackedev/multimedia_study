@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
 
-// Animación 1 (CA f): fade + escala; se relanza con `disparador` y se detiene al desmontar.
+// Animació 1 (CA f): fade + escala -> es llença d9 amb `disparador`
 export default function FadeScale({ children, disparador, duracion = 300, retraso = 0, nombre = 'fade+escala', style }) {
   const progreso = useRef(new Animated.Value(0)).current;
 

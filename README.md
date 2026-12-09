@@ -4,15 +4,6 @@
 
 App móvil (React Native + Expo SDK 58, JavaScript) del Sprint 3 de la UT3 (Módulo 0489, DAM). Integra imágenes, procesado, audio y vídeo en cuatro pestañas.
 
-## Cómo ejecutarla
-
-```bash
-npm install
-npx expo start
-```
-
-Pulsa `i` para el simulador de iOS o escanea el QR con Expo Go en un iPhone.
-
 ## Versiones
 
 | Paquete | Versión |
@@ -25,16 +16,16 @@ Pulsa `i` para el simulador de iOS o escanea el QR con Expo Go en un iPhone.
 
 ## Funcionalidades
 
-| Fase | Pestaña | Qué hace | CA |
-| --- | --- | --- | --- |
-| F1 | Imágenes | Galería (hasta 3) y cámara con permisos, ficha (px, tipo, MP, KB), copia permanente fuera de la caché | b, e |
-| F2 | Procesar | Redimensionar (1600/800/400 px), recortar cuadrado centrado, rotar 90° y espejo encadenados, con JPEG/WebP/PNG y tamaño en KB; laboratorio de formatos | c, d, e |
-| F3 | Audio | Grabar notas de voz (persisten al cerrar la app), Reproducir/Pausa, velocidad 1×/1,5×/2×, borrar con confirmación | b, e, g |
-| F4 | Vídeo | Local, remoto (MP4) y HLS con controles propios y error con Reintentar | e, g |
-| F5 | Animación | (1) fade + escala de la imagen procesada, (2) punto que late al grabar. Ambas con inicio, final y limpieza | f |
-| F6 | Calidad | Este README, tabla de pruebas, limitaciones | a, h |
+| Fase | Pestaña | Qué hace |
+| --- | --- | --- |
+| F1 | Imágenes | Galería (hasta 3) y cámara con permisos, ficha (px, tipo, MP, KB), copia permanente fuera de la caché |
+| F2 | Procesar | Redimensionar (1600/800/400 px), recortar cuadrado centrado, rotar 90° y espejo encadenados, con JPEG/WebP/PNG y tamaño en KB; laboratorio de formatos |
+| F3 | Audio | Grabar notas de voz (persisten al cerrar la app), Reproducir/Pausa, velocidad 1×/1,5×/2×, borrar con confirmación |
+| F4 | Vídeo | Local, remoto (MP4) y HLS con controles propios y error con Reintentar |
+| F5 | Animación | (1) fade + escala de la imagen procesada, (2) punto que late al grabar. Ambas con inicio, final y limpieza |
+| F6 | Calidad | Este README, tabla de pruebas, limitaciones |
 
-## Entorno de desarrollo (CA a)
+## Entorno de desarrollo
 
 - **Expo Go**: lo usamos para todo el desarrollo, porque `expo-image-picker`, `expo-image-manipulator`, `expo-audio` y `expo-video` vienen incluidos. Es rápido de probar, pero los textos de permiso son los de Expo Go, no los de `app.json`.
 - **Simulador de iOS**: sirve para galería, procesado, vídeo y audio de reproducción. **No tiene cámara**, así que la foto se prueba en el iPhone. El micrófono del simulador usa el del Mac.
@@ -53,7 +44,7 @@ Si se deniega, se explica en pantalla (no solo en un `Alert`) y se ofrece abrir 
 
 ## Tabla de pruebas
 
-Rellenar tras probar en cada entorno (✅ correcto · ❌ falla · — no aplica).
+✅ correcto · ❌ falla · — no aplica.
 
 | Caso | Simulador iOS | iPhone | Resultado esperado |
 | --- | --- | --- | --- |
@@ -76,7 +67,7 @@ Rellenar tras probar en cada entorno (✅ correcto · ❌ falla · — no aplica
 | Fuente rota | ✅ | ✅ | Error + Reintentar |
 | Cambiar de pestaña a mitad de animación | ✅ | ✅ | Sin avisos ni fugas (ver consola) |
 
-## Laboratorio de formatos (CA c)
+## Laboratorio de formatos
 
 Tamaños en KB obtenidos con el botón "Ejecutar laboratorio" de Procesar, partiendo siempre de la misma imagen.
 

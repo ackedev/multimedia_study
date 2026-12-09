@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet } from 'react-native';
 import { colores } from '../theme';
 
-// Animación 2 (CA f): punto que late en bucle mientras `activo`; el bucle se detiene al parar o desmontar.
+// 2a Animació. Punt latent mentres 'actiu'
 export default function PuntoGrabando({ activo }) {
   const escala = useRef(new Animated.Value(1)).current;
 

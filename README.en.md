@@ -2,18 +2,23 @@
 
 [Versión en español](README.md)
 
-Mobile app (React Native + Expo SDK 58, JavaScript) for Sprint 3 of UT3 (module 0489, DAM). It combines images, processing, audio and video in four tabs.
+A small multimedia toolbox for your phone, built with React Native and Expo (SDK 58, JavaScript). Pick or shoot a photo, shrink and reshape it, record voice notes and play video from three different sources, all in one app with four bottom tabs.
 
-## Running it
+I built it to learn how the native media APIs behave on a real device: permissions, files that live in the cache versus in permanent storage, audio sessions, and what happens when things fail.
 
-```bash
-npm install
-npx expo start
-```
+## What it does
 
-Press `i` for the iOS simulator, or scan the QR code with Expo Go on an iPhone.
+**Images.** Choose up to three photos from the gallery or take one with the camera. Each image gets an info card with its dimensions, type, megapixels and file size. Picked files are copied out of the system cache so they survive restarts. If a permission is denied, the app explains why on screen and offers a shortcut to Settings.
 
-## Versions
+**Process.** Take the selected image and transform it step by step: resize (1600, 800 or 400 px), crop a centred square, rotate 90° and mirror. Every step starts from the previous result, so edits chain. Export as JPEG, WebP or PNG and see the resulting size in KB. A built-in format lab runs the same image through nine size/format combinations so you can compare them side by side.
+
+**Audio.** Record voice notes with the microphone. Notes are saved on the device and are still there after closing the app. Each one can be played, paused, sped up (1×, 1.5×, 2×) or deleted after a confirmation.
+
+**Video.** Play a bundled clip, a remote MP4 or an HLS stream with custom controls (play/pause, ±10 s). A deliberately broken source shows a clear error with a Retry button instead of a blank screen.
+
+**Animation.** The processed image fades and scales in; a pulsing dot shows that the microphone is recording. Both animations are cleaned up properly when you leave the screen.
+
+## Tech stack
 
 | Package | Version |
 | --- | --- |
@@ -23,23 +28,14 @@ Press `i` for the iOS simulator, or scan the QR code with Expo Go on an iPhone.
 | @react-navigation/native, bottom-tabs | 7 |
 | @react-native-async-storage/async-storage | SDK 58 |
 
-## Features
+## Running it
 
-| Phase | Tab | What it does | Criteria |
-| --- | --- | --- | --- |
-| F1 | Images | Gallery (up to 3) and camera with permissions, info card (px, type, MP, KB), permanent copy outside the cache | b, e |
-| F2 | Process | Chained resize (1600/800/400 px), centred square crop, rotate 90° and flip, with JPEG/WebP/PNG and size in KB; format lab | c, d, e |
-| F3 | Audio | Record voice notes, list with Play/Pause, 1×/1.5×/2× speed, delete | b, e, g |
-| F4 | Video | Local, remote (MP4) and HLS with custom controls, events and an error state with Retry | e, g |
-| F5 | Animation | (1) fade + scale of the processed image, (2) pulsing dot while recording. Both have start, end and cleanup | f |
-| F6 | Quality | This README, test table, limitations | a, h |
+```bash
+npm install
+npx expo start
+```
 
-## Development environments
-
-- **Expo Go**: used for all development, since `expo-image-picker`, `expo-image-manipulator`, `expo-audio` and `expo-video` are bundled. Permission texts are Expo Go's, not the ones in `app.json`.
-- **iOS simulator**: good for gallery, processing, video and audio playback. It has **no camera**, so photos are tested on the iPhone.
-- **Physical iPhone (Expo Go)**: required for the real camera and microphone.
-- **Development build**: only needed for custom permission texts from `app.json` or background playback/recording. Not required here.
+Press `i` for the iOS simulator, or scan the QR code with Expo Go on an iPhone. The simulator has no camera, so photo capture needs a real device.
 
 ## Permissions
 
@@ -48,12 +44,6 @@ Press `i` for the iOS simulator, or scan the QR code with Expo Go on an iPhone.
 | Camera | Take a photo | `requestCameraPermissionsAsync()` on "Take photo" |
 | Photos | Pick from gallery | `requestMediaLibraryPermissionsAsync()` on "Open gallery" |
 | Microphone | Record voice notes | `requestRecordingPermissionsAsync()` (expo-audio) when the Audio tab opens |
-
-When denied, the reason is shown on screen (not only in an `Alert`), with a shortcut to Settings once the system will not ask again.
-
-## Test table
-
-To fill in after testing on each environment (✅ pass · ❌ fail · — n/a). See the Spanish README for the full list of cases.
 
 ## iOS notes
 
@@ -68,8 +58,17 @@ To fill in after testing on each environment (✅ pass · ❌ fail · — n/a). 
 - Voice notes are stored on the device (AsyncStorage + documents folder); uninstalling the app removes them.
 - Remote video and HLS need a connection and third-party servers.
 - WebM is not guaranteed on iOS; MP4 (H.264 + AAC) is used.
-- RTP/RTCP is covered conceptually only; HLS is what the app practises.
 - No background playback or recording (would need a development build).
+
+## Project structure
+
+```text
+App.jsx                 tab navigation
+src/screens/            Images, Process, Audio, Video
+src/components/         Boton, Aviso, Opciones, FadeScale, PuntoGrabando
+src/context/            selected image shared across tabs
+src/utils/archivos.js   file size in KB, copy and delete helpers
+```
 
 ## Sources and licences
 

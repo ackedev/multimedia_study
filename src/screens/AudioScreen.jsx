@@ -129,7 +129,7 @@ export default function AudioScreen() {
     setOcupado(true);
     setError('');
     try {
-      // iOS: allowsRecording solo mientras se graba; si se deja activo, la reproducción sale por el auricular y muy baja.
+      // iOS: allowsRecording NOMÉS mentres es grava; si es queda actiu, la reproducció surt x auricular baix
       await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: true });
       await grabadora.prepareToRecordAsync();
       grabadora.record();
@@ -154,7 +154,7 @@ export default function AudioScreen() {
         uri = await guardarCopia(uriCache, 'nota');
         borrarArchivo(uriCache);
       } catch {
-        // si falla la copia, nos quedamos con el fichero de caché
+        // si falla la copia, quedem fichero de la caché
       }
       setNotas((previas) => [
         { id: String(Date.now()), numero: previas.length ? previas[0].numero + 1 : 1, uri, duracion },
