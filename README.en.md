@@ -2,6 +2,18 @@
 
 [Versión en español](README.md)
 
+![Multimedia Studio cover: three cartoon-styled app screens on iPhone](docs/portada/portada.png)
+
+| Gallery | Editor | Audio | Video |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/portada/02-galeria.jpg" width="190" alt="In-app gallery with six photos"> | <img src="docs/portada/04-procesador.jpg" width="190" alt="Editor with crop, zoom and mirror in the history"> | <img src="docs/portada/05-audio.jpg" width="190" alt="Voice notes, one of them playing"> | <img src="docs/portada/06-video.jpg" width="190" alt="Remote video playing with custom controls"> |
+
+| Gallery viewer | Broken source |
+| :---: | :---: |
+| <img src="docs/portada/03-visor.jpg" width="190" alt="Viewer with image details and Edit and Delete buttons"> | <img src="docs/portada/07-error.jpg" width="190" alt="Video load error with a Retry button"> |
+
+*Screenshots from the iPhone 18 Pro Max simulator (iOS 27.2) with Expo Go. The app's interface is in Spanish.*
+
 A small multimedia toolbox for your phone, built with React Native and Expo (SDK 58, JavaScript). Pick or shoot photos, keep them in an in-app gallery, edit and download them, record or upload audio, and play video from your phone, YouTube or a stream. All behind a colourful cartoon interface with hand-drawn icons and bouncy transitions.
 
 I built it to learn how the native media APIs behave on a real device: permissions, files that live in the cache versus in permanent storage, audio sessions, and what happens when things fail.

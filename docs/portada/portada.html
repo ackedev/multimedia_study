@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Portada del README. Se renderiza a 3200×1800 con Chrome headless (ver comando al final). -->
+<style>
+@font-face { font-family: Fredoka; font-weight: 700; src: url("../../node_modules/@expo-google-fonts/fredoka/700Bold/Fredoka_700Bold.ttf"); }
+@font-face { font-family: Fredoka; font-weight: 600; src: url("../../node_modules/@expo-google-fonts/fredoka/600SemiBold/Fredoka_600SemiBold.ttf"); }
+@font-face { font-family: Fredoka; font-weight: 500; src: url("../../node_modules/@expo-google-fonts/fredoka/500Medium/Fredoka_500Medium.ttf"); }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body {
+  background-color: #fff4dc;
+  background-image: radial-gradient(rgba(43,27,61,.09) 2.5px, transparent 2.5px);
+  background-size: 30px 30px;
+  font-family: Fredoka; font-weight: 500; color: #2b1b3d; position: relative;
+}
+.blob { position: absolute; border: 4px solid #2b1b3d; border-radius: 50%; }
+.b1 { right: 120px; top: -120px; width: 620px; height: 620px; background: #ffd23f; }
+.b2 { right: 470px; bottom: -190px; width: 360px; height: 360px; background: #4cc9f0; }
+.b3 { right: -90px; bottom: 60px; width: 300px; height: 300px; background: #ff6b9d; }
+.text { position: absolute; left: 90px; top: 110px; width: 640px; }
+.iconos { display: flex; gap: 10px; margin-bottom: 26px; }
+.iconos svg { width: 74px; height: 74px; }
+.iconos svg:nth-child(odd) { transform: rotate(-8deg); }
+.iconos svg:nth-child(even) { transform: rotate(8deg); }
+h1 { font-weight: 700; font-size: 96px; line-height: .98; }
+h1 span { text-shadow: 5px 6px 0 #2b1b3d; }
+.lema { font-size: 34px; line-height: 1.2; margin-top: 26px; font-weight: 600; }
+.lema b { white-space: nowrap; font-weight: 700; background: #9b5de5; color: #fff; padding: 0 12px;
+  border: 3px solid #2b1b3d; border-radius: 14px; box-shadow: 4px 5px 0 #2b1b3d; display: inline-block; transform: rotate(-2deg); }
+.punts { margin-top: 30px; display: grid; gap: 12px; font-size: 27px; color: #6e5a80; }
+.punts span::before { content: "★ "; color: #ff9f43; }
+.tags { position: absolute; left: 90px; bottom: 64px; display: flex; gap: 14px; }
+.tags span { font-weight: 700; font-size: 20px; padding: 10px 18px; background: #fff;
+  border: 3px solid #2b1b3d; border-radius: 999px; box-shadow: 4px 5px 0 #2b1b3d; }
+.phone { position: absolute; width: 300px; height: 652px; border-radius: 56px; background: #2b1b3d;
+  padding: 12px; border: 4px solid #2b1b3d; }
+.phone img { width: 100%; height: 100%; border-radius: 44px; display: block; object-fit: cover; }
+.p1 { left: 770px; top: 170px; transform: rotate(-8deg); box-shadow: 16px 16px 0 #4cc9f0; }
+.p2 { left: 1000px; top: 100px; z-index: 2; box-shadow: 16px 16px 0 #9b5de5; }
+.p3 { left: 1230px; top: 180px; transform: rotate(8deg); box-shadow: 16px 16px 0 #5fd98b; }
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="text">
+  <div class="iconos"><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="28" y="16" width="26" height="16" rx="6" fill="#ffd23f" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="8" y="28" width="84" height="58" rx="18" fill="#ff6b9d" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M18 40 Q22 34 30 34" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"></path><circle cx="79" cy="41" r="5" fill="#ffd23f" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="50" cy="58" r="22" fill="#fff" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><g><ellipse cx="43.5" cy="54" rx="3.23" ry="4.0375" fill="#2b1b3d"></ellipse><ellipse cx="56.5" cy="54" rx="3.23" ry="4.0375" fill="#2b1b3d"></ellipse><circle cx="44.5" cy="52.5" r="1.045" fill="#fff"></circle><circle cx="57.5" cy="52.5" r="1.045" fill="#fff"></circle><path d="M43.92 62 Q50 68.25 56.08 62" fill="none" stroke="#2b1b3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="37.5" cy="61" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse><ellipse cx="62.5" cy="61" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="10" y="10" width="70" height="62" rx="12" fill="#9b5de5" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-14 50 50)"></rect><rect x="12" y="20" width="76" height="68" rx="14" fill="#ffd23f" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="21" y="29" width="58" height="50" rx="8" fill="#4cc9f0" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="66" cy="42" r="6.5" fill="#ff9f43" stroke="#2b1b3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M23 77 L40 52 L53 68 L61 59 L77 77 Z" fill="#5fd98b" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><g><ellipse cx="35.5" cy="64" rx="2.21" ry="2.7625" fill="#2b1b3d"></ellipse><ellipse cx="44.5" cy="64" rx="2.21" ry="2.7625" fill="#2b1b3d"></ellipse><circle cx="36.5" cy="62.5" r="0.7150000000000001" fill="#fff"></circle><circle cx="45.5" cy="62.5" r="0.7150000000000001" fill="#fff"></circle><path d="M35.84 72 Q40 73.75 44.16 72" fill="none" stroke="#2b1b3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="29.5" cy="71" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse><ellipse cx="50.5" cy="71" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="8" y="50" width="52" height="13" rx="6.5" fill="#9b5de5" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-45 34 56)"></rect><rect x="10" y="50" width="14" height="13" rx="4" fill="#fff" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-45 34 56)"></rect><polygon points="64.0,10.0 70.5,27.1 88.7,28.0 74.5,39.4 79.3,57.0 64.0,47.0 48.7,57.0 53.5,39.4 39.3,28.0 57.5,27.1" fill="#ffd23f" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></polygon><g><ellipse cx="59" cy="32" rx="2.38" ry="2.9749999999999996" fill="#2b1b3d"></ellipse><ellipse cx="69" cy="32" rx="2.38" ry="2.9749999999999996" fill="#2b1b3d"></ellipse><circle cx="60" cy="30.5" r="0.77" fill="#fff"></circle><circle cx="70" cy="30.5" r="0.77" fill="#fff"></circle><path d="M59.52 40 Q64 42.5 68.48 40" fill="none" stroke="#2b1b3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="53" cy="39" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse><ellipse cx="75" cy="39" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse></g><path d="M22 22 L22 32 M17 27 L27 27" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><path d="M86 70 L86 80 M81 75 L91 75" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="36" cy="14" r="3" fill="#ff6b9d" stroke="#2b1b3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="92" cy="50" r="3" fill="#4cc9f0" stroke="#2b1b3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></circle></svg><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M14 34 Q8 44 14 54" fill="none" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><path d="M86 34 Q92 44 86 54" fill="none" stroke="#2b1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><path d="M24 46 Q24 74 50 74 Q76 74 76 46" fill="none" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><line x1="50" y1="74" x2="50" y2="87" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></line><line x1="34" y1="89" x2="66" y2="89" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></line><rect x="32" y="8" width="36" height="56" rx="18" fill="#5fd98b" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M39 20 Q40 15 46 14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"></path><line x1="36" y1="50" x2="64" y2="50" stroke="#2b1b3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></line><g><ellipse cx="44" cy="30" rx="2.72" ry="3.4000000000000004" fill="#2b1b3d"></ellipse><ellipse cx="56" cy="30" rx="2.72" ry="3.4000000000000004" fill="#2b1b3d"></ellipse><circle cx="45" cy="28.5" r="0.8800000000000001" fill="#fff"></circle><circle cx="57" cy="28.5" r="0.8800000000000001" fill="#fff"></circle><path d="M44.879999999999995 38 Q50 42 55.120000000000005 38" fill="none" stroke="#2b1b3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="38" cy="37" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse><ellipse cx="62" cy="37" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g transform="rotate(-14 12 38)"><rect x="12" y="22" width="76" height="15" rx="4" fill="#fff" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M26 22 L18 37 M44 22 L36 37 M62 22 L54 37 M80 22 L72 37" stroke="#2b1b3d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></path></g><rect x="10" y="38" width="80" height="50" rx="12" fill="#4cc9f0" stroke="#2b1b3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M18 48 Q20 44 26 44" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"></path><g><ellipse cx="41" cy="56" rx="3.23" ry="4.0375" fill="#2b1b3d"></ellipse><ellipse cx="59" cy="56" rx="3.23" ry="4.0375" fill="#2b1b3d"></ellipse><circle cx="42" cy="54.5" r="1.045" fill="#fff"></circle><circle cx="60" cy="54.5" r="1.045" fill="#fff"></circle><path d="M42.4 64 Q50 75 57.6 64 Z" fill="#ff4757" stroke="#2b1b3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="35" cy="63" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse><ellipse cx="65" cy="63" rx="3.5" ry="2.2" fill="#ff6b9d" opacity="0.7"></ellipse></g></svg></div>
+  <h1><span style="color:#ff6b9d">E</span><span style="color:#ffd23f">s</span><span style="color:#4cc9f0">t</span><span style="color:#5fd98b">u</span><span style="color:#ff9f43">d</span><span style="color:#9b5de5">i</span><span style="color:#ff6b9d">o</span><br><span style="color:#ffd23f">M</span><span style="color:#4cc9f0">u</span><span style="color:#5fd98b">l</span><span style="color:#ff9f43">t</span><span style="color:#9b5de5">i</span><span style="color:#ff6b9d">m</span><span style="color:#ffd23f">e</span><span style="color:#4cc9f0">d</span><span style="color:#5fd98b">i</span><span style="color:#ff9f43">a</span></h1>
+  <p class="lema">Fotos, audio y vídeo en el móvil,<br><b>con mucho estilo</b>.</p>
+  <div class="punts">
+    <span>Galería propia y editor que descarga a Fotos</span>
+    <span>Graba notas de voz o sube audios</span>
+    <span>Vídeo del móvil, YouTube y HLS</span>
+  </div>
+</div>
+<div class="tags"><span>REACT NATIVE</span><span>EXPO SDK 58</span><span>EXPO-VIDEO</span><span>SVG</span></div>
+<div class="phone p1"><img src="./05-audio.jpg"></div>
+<div class="phone p3"><img src="./04-procesador.jpg"></div>
+<div class="phone p2"><img src="./01-inicio.jpg"></div>
+</body></html>
+<!--
+Regenerar portada.png (desde esta carpeta):
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --hide-scrollbars \
+  --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1600,900 \
+  --screenshot=portada.png portada.html
+-->

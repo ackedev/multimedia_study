@@ -2,6 +2,18 @@
 
 [English version](README.en.md)
 
+![Portada de Estudio Multimedia: tres pantallas de la app en iPhone con estilo cartoon](docs/portada/portada.png)
+
+| Galería | Procesador | Audio | Vídeo |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/portada/02-galeria.jpg" width="190" alt="Galería de la app con seis fotos"> | <img src="docs/portada/04-procesador.jpg" width="190" alt="Procesador con recorte, zoom y espejo en el historial"> | <img src="docs/portada/05-audio.jpg" width="190" alt="Notas de voz, una reproduciéndose"> | <img src="docs/portada/06-video.jpg" width="190" alt="Vídeo remoto reproduciéndose con controles propios"> |
+
+| Visor de la galería | Fuente rota |
+| :---: | :---: |
+| <img src="docs/portada/03-visor.jpg" width="190" alt="Visor con datos de la imagen y botones Editar y Borrar"> | <img src="docs/portada/07-error.jpg" width="190" alt="Error al cargar un vídeo con botón Reintentar"> |
+
+*Capturas del simulador del iPhone 18 Pro Max (iOS 27.2) con Expo Go.*
+
 App móvil (React Native + Expo SDK 58, JavaScript) del Sprint 3 de la UT3 (Módulo 0489, DAM). Integra imágenes, procesado, audio y vídeo con una interfaz de estilo cartoon: pantalla de inicio con cinco secciones, emoticonos propios y transiciones animadas.
 
 ## Versiones
