@@ -7,7 +7,7 @@ import { Fredoka_400Regular } from '@expo-google-fonts/fredoka/400Regular';
 import { Fredoka_500Medium } from '@expo-google-fonts/fredoka/500Medium';
 import { Fredoka_600SemiBold } from '@expo-google-fonts/fredoka/600SemiBold';
 import { Fredoka_700Bold } from '@expo-google-fonts/fredoka/700Bold';
-import { ImagenProvider } from './src/context/ImagenContext';
+import { BibliotecaProvider } from './src/context/BibliotecaContext';
 import { NavegacionProvider, estiloTransicion, useNavegacion } from './src/navegacion';
 import { rutaPorClave } from './src/rutas';
 import Cabecera from './src/components/Cabecera';
@@ -40,12 +40,12 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <ImagenProvider>
+      <BibliotecaProvider>
         <NavegacionProvider>
           <Escenario />
           <StatusBar style="dark" />
         </NavegacionProvider>
-      </ImagenProvider>
+      </BibliotecaProvider>
     </SafeAreaProvider>
   );
 }

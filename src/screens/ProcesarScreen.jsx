@@ -5,7 +5,7 @@ import Boton from '../components/Boton';
 import Aviso from '../components/Aviso';
 import Opciones from '../components/Opciones';
 import Aparecer from '../components/Aparecer';
-import { useImagen } from '../context/ImagenContext';
+import { useBiblioteca } from '../context/BibliotecaContext';
 import { midaEnKB } from '../utils/archivos';
 import { colores, comun } from '../theme';
 
@@ -23,8 +23,9 @@ const COMBOS_LAB = [
   { format: SaveFormat.WEBP, compress: 0.6, nombre: 'WebP 0.6' },
 ];
 
-export default function ProcesarScreen() {
-  const { original } = useImagen();
+export default function ProcesarScreen({ params }) {
+  const { imagenes } = useBiblioteca();
+  const original = imagenes.find((i) => i.id === params?.id) ?? imagenes[0] ?? null;
   const [actual, setActual] = useState(null);
   const [ancho, setAncho] = useState(800);
   const [formato, setFormato] = useState(SaveFormat.JPEG);
@@ -42,7 +43,7 @@ export default function ProcesarScreen() {
   if (!original || !actual) {
     return (
       <View style={[comun.pantalla, comun.contenido]}>
-        <Aviso tipo="info" texto='Primero elige una imagen en la pestaña "Imágenes".' />
+        <Aviso tipo="info" texto='Primero elige una imagen en el "Selector".' />
       </View>
     );
   }
