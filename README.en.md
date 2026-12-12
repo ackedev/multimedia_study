@@ -31,8 +31,8 @@ I built it to learn how the native media APIs behave on a real device: permissio
 ## Running it
 
 ```bash
-npm install
-npx expo start
+pnpm install
+pnpm start
 ```
 
 Press `i` for the iOS simulator, or scan the QR code with Expo Go on an iPhone. The simulator has no camera, so photo capture needs a real device.
