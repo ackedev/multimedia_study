@@ -37,7 +37,15 @@
           "microphonePermission": false
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "La app accede a tus fotos para elegir la imagen que quieres procesar.",
+          "savePhotosPermission": "La app guarda en Fotos las imágenes que editas."
+        }
+      ]
     ]
   }
 }
