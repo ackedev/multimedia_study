@@ -12,7 +12,7 @@ const TEXTO_PERMISO = { granted: '✅ concedido', denied: '🚫 denegado', undet
 
 function BotonGordo({ emoji, titulo, detalle, color, onPress, disabled }) {
   return (
-    <Toque onPress={onPress} disabled={disabled} style={[styles.gordo, { backgroundColor: color }]}>
+    <Toque onPress={onPress} disabled={disabled} estiloExterior={{ flex: 1 }} style={[styles.gordo, { backgroundColor: color }]}>
       <Text style={styles.gordoEmoji}>{emoji}</Text>
       <Text style={styles.gordoTitulo}>{titulo}</Text>
       <Text style={styles.gordoDetalle}>{detalle}</Text>

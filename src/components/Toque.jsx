@@ -4,7 +4,8 @@ import * as Haptics from 'expo-haptics';
 
 // Pressable con "rebote" cartoon: se aplasta al tocar y vuelve con un muelle que se pasa de largo.
 // useNativeDriver: la animación va por el hilo nativo, así no se traba aunque JS esté ocupado.
-export default function Toque({ children, onPress, disabled, style, hundir = 0.9, vibrar = true, ...resto }) {
+// `style` va a la vista animada; `estiloExterior` al Pressable (p. ej. flex: 1 para repartir el ancho).
+export default function Toque({ children, onPress, disabled, style, estiloExterior, hundir = 0.9, vibrar = true, ...resto }) {
   const escala = useRef(new Animated.Value(1)).current;
 
   function animar(valor, muelle) {
@@ -21,6 +22,7 @@ export default function Toque({ children, onPress, disabled, style, hundir = 0.9
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
+      style={estiloExterior}
       onPressIn={() => animar(hundir, false)}
       onPressOut={() => animar(1, true)}
       onPress={(e) => {

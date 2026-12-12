@@ -240,10 +240,13 @@ export default function ProcesarScreen({ params }) {
           <Opciones valor={panel} onChange={setPanel} opciones={PANELES} color={colores.verde} />
 
           <Aparecer disparador={panel} giro={false} style={comun.tarjeta}>
+            {/* Los avisos van dentro del panel para que se vean sin hacer scroll */}
+            <Aviso texto={error} />
+            <Aviso tipo="info" texto={exito} />
             {panel === 'girar' ? (
               <View style={comun.fila}>
-                <Boton texto="90° izq." emoji="⟲" color={colores.azul} onPress={() => agregar({ tipo: 'rotar', grados: -90 })} disabled={procesando} />
-                <Boton texto="90° der." emoji="⟳" color={colores.azul} onPress={() => agregar({ tipo: 'rotar', grados: 90 })} disabled={procesando} />
+                <Boton texto="90° izq." emoji="↩️" color={colores.azul} onPress={() => agregar({ tipo: 'rotar', grados: -90 })} disabled={procesando} />
+                <Boton texto="90° der." emoji="↪️" color={colores.azul} onPress={() => agregar({ tipo: 'rotar', grados: 90 })} disabled={procesando} />
                 <Boton texto="180°" emoji="🙃" color={colores.azul} onPress={() => agregar({ tipo: 'rotar', grados: 180 })} disabled={procesando} />
                 <Boton texto="Espejo" emoji="↔️" color={colores.rosa} onPress={() => agregar({ tipo: 'voltear', eje: 'horizontal' })} disabled={procesando} />
                 <Boton texto="Voltear" emoji="↕️" color={colores.rosa} onPress={() => agregar({ tipo: 'voltear', eje: 'vertical' })} disabled={procesando} />
@@ -321,9 +324,6 @@ export default function ProcesarScreen({ params }) {
           </Aparecer>
         </>
       ) : null}
-
-      <Aviso texto={error} />
-      <Aviso tipo="info" texto={exito} />
     </ScrollView>
   );
 }

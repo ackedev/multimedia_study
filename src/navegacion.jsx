@@ -25,14 +25,14 @@ export function NavegacionProvider({ children }) {
         // 2) ...cambiamos de pantalla y la nueva entra con un muelle exagerado.
         setDireccion(dir);
         setPila(actualizar);
+        // Liberamos ya: si el usuario toca durante el muelle, la siguiente transición arranca sin esperar.
+        animando.current = false;
         Animated.spring(progreso, {
           toValue: 1,
           friction: 6.5,
           tension: 75,
           useNativeDriver: true,
-        }).start(() => {
-          animando.current = false;
-        });
+        }).start();
       });
     },
     [progreso]
