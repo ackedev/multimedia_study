@@ -77,7 +77,7 @@ function SelectorImagen({ imagenes, actualId, onElegir }) {
             hundir={0.85}
             style={[styles.mini, item.id === actualId && styles.miniActiva]}
           >
-            <Image source={{ uri: item.uri }} style={styles.miniImagen} />
+            <Image source={{ uri: item.uri }} style={[styles.miniImagen, { borderRadius: 12 }]} />
           </Toque>
         </Aparecer>
       )}
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
   historial: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   paso: { backgroundColor: colores.suave, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 2, borderColor: colores.tinta },
   pasoTexto: { fontSize: 12, fontFamily: fuentes.fuerte, color: colores.tinta },
-  mini: { borderRadius: 16, overflow: 'hidden', borderWidth: 3, borderColor: colores.tinta, backgroundColor: colores.tarjeta },
+  mini: { borderRadius: 16, borderWidth: 3, borderColor: colores.tinta, backgroundColor: colores.tarjeta },
   miniActiva: { borderColor: colores.verde, borderWidth: 4, ...sombra(3, 4) },
   miniImagen: { width: 78, height: 78 },
   vacia: { alignItems: 'center', gap: 10, paddingVertical: 24 },

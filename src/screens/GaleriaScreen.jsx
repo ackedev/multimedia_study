@@ -116,7 +116,9 @@ export default function GaleriaScreen() {
         renderItem={({ item, index }) => (
           <Aparecer retraso={Math.min(index, 11) * 45} style={styles.celda}>
             <Toque onPress={() => setAbierta(item)} hundir={0.85} style={styles.miniatura}>
-              <Image source={{ uri: item.uri }} style={styles.imagen} />
+              <View style={styles.recorte}>
+                <Image source={{ uri: item.uri }} style={styles.imagen} />
+              </View>
               {item.origen === 'procesador' ? <Text style={styles.chapa}>✨</Text> : null}
             </Toque>
           </Aparecer>
@@ -137,7 +139,8 @@ export default function GaleriaScreen() {
 
 const styles = StyleSheet.create({
   celda: { width: '30.5%' },
-  miniatura: { borderRadius: 18, overflow: 'hidden', backgroundColor: colores.tarjeta, ...borde, ...sombra(3, 4) },
+  miniatura: { borderRadius: 18, backgroundColor: colores.tarjeta, ...borde, ...sombra(3, 4) },
+  recorte: { borderRadius: 15, overflow: 'hidden' },
   imagen: { width: '100%', aspectRatio: 1 },
   chapa: { position: 'absolute', top: 4, right: 6, fontSize: 18 },
   vacia: { alignItems: 'center', gap: 10, paddingVertical: 24 },
