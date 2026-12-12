@@ -76,6 +76,7 @@ export default function SelectorScreen() {
             ))}
           </View>
           <View style={comun.fila}>
+            <Boton texto="Ver galería" emoji="🖼️" color={colores.rosa} onPress={() => ir('galeria')} />
             <Boton texto="Editar" emoji="✨" color={colores.verde} onPress={() => ir('procesador', { id: recientes[0].id })} />
           </View>
         </Aparecer>
