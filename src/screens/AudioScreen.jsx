@@ -13,7 +13,7 @@ import {
 } from 'expo-audio';
 import Boton from '../components/Boton';
 import Aviso from '../components/Aviso';
-import FadeScale from '../components/FadeScale';
+import Aparecer from '../components/Aparecer';
 import Opciones from '../components/Opciones';
 import PuntoGrabando from '../components/PuntoGrabando';
 import { borrarArchivo, formatoTiempo, guardarCopia, uriEnDocumentos } from '../utils/archivos';
@@ -50,7 +50,7 @@ function NotaItem({ nota, indice, bloqueada, onBorrar }) {
 
   return (
     
-    <FadeScale disparador={nota.id} retraso={Math.min(indice, 4) * 80} nombre={`nota ${nota.id}`} style={comun.tarjeta}>
+    <Aparecer disparador={nota.id} retraso={Math.min(indice, 4) * 80} nombre={`nota ${nota.id}`} style={comun.tarjeta}>
       <View style={comun.fila}>
         <Text style={comun.subtitulo}>Nota {nota.numero}</Text>
         <Text style={comun.apagado}>
@@ -62,7 +62,7 @@ function NotaItem({ nota, indice, bloqueada, onBorrar }) {
         <Boton secundario texto="Borrar" onPress={() => onBorrar(nota)} disabled={bloqueada} />
       </View>
       <Opciones valor={velocidad} onChange={cambiarVelocidad} opciones={VELOCIDADES} disabled={bloqueada} />
-    </FadeScale>
+    </Aparecer>
   );
 }
 
@@ -181,7 +181,6 @@ export default function AudioScreen() {
 
   return (
     <ScrollView style={comun.pantalla} contentContainerStyle={comun.contenido}>
-      <Text style={comun.titulo}>Notas de voz</Text>
 
       <View style={[comun.tarjeta, styles.panel]}>
         <View style={comun.fila}>

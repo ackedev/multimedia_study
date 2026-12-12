@@ -36,6 +36,13 @@ export default function PuntoGrabando({ activo }) {
 }
 
 const styles = StyleSheet.create({
-  punto: { width: 16, height: 16, borderRadius: 8, backgroundColor: colores.rojo },
-  inactivo: { backgroundColor: '#b9c2be' },
+  punto: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: colores.rojo,
+    borderWidth: 3,
+    borderColor: colores.tinta,
+  },
+  inactivo: { backgroundColor: '#d9cfe3' },
 });

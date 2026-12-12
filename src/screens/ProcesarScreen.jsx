@@ -4,7 +4,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import Boton from '../components/Boton';
 import Aviso from '../components/Aviso';
 import Opciones from '../components/Opciones';
-import FadeScale from '../components/FadeScale';
+import Aparecer from '../components/Aparecer';
 import { useImagen } from '../context/ImagenContext';
 import { midaEnKB } from '../utils/archivos';
 import { colores, comun } from '../theme';
@@ -42,7 +42,6 @@ export default function ProcesarScreen() {
   if (!original || !actual) {
     return (
       <View style={[comun.pantalla, comun.contenido]}>
-        <Text style={comun.titulo}>Procesar</Text>
         <Aviso tipo="info" texto='Primero elige una imagen en la pestaña "Imágenes".' />
       </View>
     );
@@ -121,9 +120,8 @@ export default function ProcesarScreen() {
 
   return (
     <ScrollView style={comun.pantalla} contentContainerStyle={comun.contenido}>
-      <Text style={comun.titulo}>Procesar</Text>
 
-      <FadeScale disparador={actual.uri} nombre="imagen procesada" style={comun.tarjeta}>
+      <Aparecer disparador={actual.uri} nombre="imagen procesada" style={comun.tarjeta}>
         <Image source={{ uri: actual.uri }} style={styles.imagen} resizeMode="contain" />
         <Text style={comun.texto}>
           {actual.width} × {actual.height} px{actual.kb != null ? ` · ${actual.kb} KB` : ''}
@@ -131,7 +129,7 @@ export default function ProcesarScreen() {
         <Text style={comun.apagado}>
           Original: {original.width}×{original.height}{kbOriginal != null ? ` · ${kbOriginal} KB` : ''}
         </Text>
-      </FadeScale>
+      </Aparecer>
 
       <View style={comun.tarjeta}>
         <Opciones titulo="Ancho (px)" valor={ancho} onChange={setAncho} opciones={ANCHOS} disabled={procesando} />

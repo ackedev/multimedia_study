@@ -87,7 +87,6 @@ export default function VideoScreen() {
 
   return (
     <ScrollView style={comun.pantalla} contentContainerStyle={comun.contenido}>
-      <Text style={comun.titulo}>Vídeo</Text>
 
       <Opciones titulo="Fuente (se recuerda la última)" valor={clave} onChange={elegir} opciones={OPCIONES} />
 

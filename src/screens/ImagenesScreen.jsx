@@ -1,6 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
 import Boton from '../components/Boton';
 import Aviso from '../components/Aviso';
@@ -22,16 +21,14 @@ export default function ImagenesScreen() {
   const [permisoGaleria, setPermisoGaleria] = useState('undetermined');
   const [irAjustes, setIrAjustes] = useState(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
-        const camara = await ImagePicker.getCameraPermissionsAsync();
-        const galeria = await ImagePicker.getMediaLibraryPermissionsAsync();
-        setPermisoCamara(camara.status);
-        setPermisoGaleria(galeria.status);
-      })();
-    }, [])
-  );
+  useEffect(() => {
+    (async () => {
+      const camara = await ImagePicker.getCameraPermissionsAsync();
+      const galeria = await ImagePicker.getMediaLibraryPermissionsAsync();
+      setPermisoCamara(camara.status);
+      setPermisoGaleria(galeria.status);
+    })();
+  }, []);
 
   function mostrarResultado(resultado) {
     // `canceled` -> Usuari cancela el selector, no error
@@ -112,7 +109,6 @@ export default function ImagenesScreen() {
 
   return (
     <ScrollView style={comun.pantalla} contentContainerStyle={comun.contenido}>
-      <Text style={comun.titulo}>Imágenes</Text>
       <Text style={comun.apagado}>
         Cámara: {TEXTO_PERMISO[permisoCamara] ?? permisoCamara} · Galería:{' '}
         {TEXTO_PERMISO[permisoGaleria] ?? permisoGaleria}

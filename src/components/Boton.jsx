@@ -1,35 +1,36 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { colores } from '../theme';
+import { StyleSheet, Text } from 'react-native';
+import Toque from './Toque';
+import { borde, colores, fuentes, sombra } from '../theme';
 
-export default function Boton({ texto, onPress, disabled, secundario }) {
+// color: fondo del botón. secundario: blanco con borde (acción menos importante).
+export default function Boton({ texto, emoji, onPress, disabled, secundario, color = colores.morado, grande }) {
+  const fondo = secundario ? colores.tarjeta : color;
+  const claro = secundario || color === colores.amarillo || color === colores.verde || color === colores.azul;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled }}
+    <Toque
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [
-        styles.boton,
-        secundario && styles.secundario,
-        disabled && styles.desactivado,
-        pressed && !disabled && { opacity: 0.8 },
-      ]}
+      style={[styles.boton, grande && styles.grande, { backgroundColor: fondo }]}
     >
-      <Text style={[styles.texto, secundario && styles.textoSecundario]}>{texto}</Text>
-    </Pressable>
+      <Text style={[styles.texto, grande && styles.textoGrande, { color: claro ? colores.tinta : '#fff' }]}>
+        {emoji ? `${emoji}  ` : ''}
+        {texto}
+      </Text>
+    </Toque>
   );
 }
 
 const styles = StyleSheet.create({
   boton: {
-    minHeight: 44,
+    minHeight: 46,
     justifyContent: 'center',
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    backgroundColor: colores.principal,
+    alignItems: 'center',
+    paddingHorizontal: 18,
+    borderRadius: 999,
+    ...borde,
+    ...sombra(3, 4),
   },
-  secundario: { backgroundColor: colores.suave },
-  desactivado: { opacity: 0.4 },
-  texto: { color: '#fff', fontSize: 15, fontWeight: '600' },
-  textoSecundario: { color: colores.principal },
+  grande: { minHeight: 60, paddingHorizontal: 22, borderRadius: 22 },
+  texto: { fontSize: 16, fontFamily: fuentes.fuerte },
+  textoGrande: { fontSize: 19 },
 });
