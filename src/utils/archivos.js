@@ -9,8 +9,19 @@ export function midaEnKB(uri) {
   }
 }
 
+// Nombre seguro: los ficheros de "Archivos" pueden traer espacios, acentos o %20 en la uri.
+function nombreSeguro(uri) {
+  let nombre = uri.split('/').pop().split('?')[0];
+  try {
+    nombre = decodeURIComponent(nombre);
+  } catch {
+    // ya estaba decodificado
+  }
+  return nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]/g, '_');
+}
+
 export async function guardarCopia(uri, prefijo = 'archivo') {
-  const nombre = uri.split('/').pop();
+  const nombre = nombreSeguro(uri);
   const destino = new File(Paths.document, `${prefijo}-${Date.now()}-${nombre}`);
   await new File(uri).copy(destino);
   return destino.uri;
